@@ -30,14 +30,16 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { calculateQuizScore, type QuizQuestion } from "../lib/literature";
 
-const routeSearchSchema = z.object({
-  view: z.string().optional(),
-  q: z.string().optional(),
-  language: z.string().optional(),
-  grade: z.string().optional(),
-  book: z.string().optional(),
-  section: z.string().optional(),
-  saved: z.string().optional(),
+const optionalSearchText = z.coerce.string().optional();
+
+export const routeSearchSchema = z.object({
+  view: optionalSearchText,
+  q: optionalSearchText,
+  language: optionalSearchText,
+  grade: optionalSearchText,
+  book: optionalSearchText,
+  section: optionalSearchText,
+  saved: optionalSearchText,
 });
 
 export const Route = createFileRoute("/")({
@@ -66,13 +68,13 @@ type Screen = "dashboard" | "library" | "study" | "revision" | "progress" | "set
 type StudySection = "overview" | "themes" | "characters" | "plot" | "style" | "revision";
 type ReaderSize = "compact" | "comfortable" | "spacious";
 type RouteSearch = {
-  view?: string;
-  q?: string;
-  language?: string;
-  grade?: string;
-  book?: string;
-  section?: string;
-  saved?: string;
+  view?: string | undefined;
+  q?: string | undefined;
+  language?: string | undefined;
+  grade?: string | undefined;
+  book?: string | undefined;
+  section?: string | undefined;
+  saved?: string | undefined;
 };
 
 type Book = {
@@ -225,7 +227,7 @@ function Index() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.dataset.readerSize = readerSize;
+    document.documentElement.dataset["readerSize"] = readerSize;
     window.localStorage.setItem("literature-reader-size", readerSize);
   }, [readerSize]);
 
