@@ -271,6 +271,16 @@ function Index() {
 
   const openBook = (book: Book) => {
     changeSearch({ view: "study", book: book.id, section: "overview" });
+    if (supabase) {
+      void supabase.auth.getUser().then(async ({ data }) => {
+        if (!data.user) return;
+        await supabase.from("learning_activity").insert({
+          user_id: data.user.id,
+          activity_type: "study",
+          book_id: book.id,
+        });
+      });
+    }
   };
 
   const toggleBookmark = (bookId: string) => {
