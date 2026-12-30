@@ -29,6 +29,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { calculateQuizScore, type QuizQuestion } from "../lib/literature";
+import { AuthControls } from "../components/auth-controls";
 
 const optionalSearchText = z.coerce.string().optional();
 
@@ -350,7 +351,7 @@ function Index() {
           </div>
           <div className="topbar-breadcrumb"><span>Learning space</span><ChevronRight size={14} />{pageTitle[screen]}</div>
           <div className="topbar-actions">
-            <span className="demo-chip"><span /> Demo learner</span>
+            <AuthControls />
             <button
               type="button"
               className="icon-button theme-toggle"
