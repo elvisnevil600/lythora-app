@@ -9,7 +9,7 @@
   "theme_color": "#172B46",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/lythora-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
