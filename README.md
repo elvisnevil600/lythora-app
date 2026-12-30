@@ -1,24 +1,26 @@
-# Screenshot Exact Match
+# Lythora
 
-Implement exactly the screenshot and nothing else
+Lythora is a literature learning platform for secondary-school students. It helps learners organise their reading, study literary elements, practise with original quizzes, take notes, and track revision progress.
 
-This project was built with [Lovable](https://lovable.dev).
+## Content approach
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c3a7df0b-187f-4e83-a1b5-591e7f94c593).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Lythora does not include or reproduce the full text of copyrighted books. The platform provides learning tools and book catalogue entries only. Any future study guides or excerpts must be original, public-domain, or added with the appropriate permission.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+This project is built with React, TypeScript, TanStack Start, and Vite.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Run checks with:
+
+```sh
+npm run lint
+npm run test
+npm run build
+```
+
+The project is developed with Lovable and synchronised through GitHub.
