@@ -544,6 +544,8 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
             </div>
           </section>
 
+          <LiveFocusPanel />
+
           <section className="prompt-card">
             <span className="prompt-icon"><Lightbulb size={17} /></span>
             <p className="eyebrow">A QUESTION TO THINK ABOUT</p>
@@ -563,6 +565,62 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
         </aside>
       </section>
     </div>
+  );
+}
+
+function LiveFocusPanel() {
+  const [remaining, setRemaining] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+  const totalSeconds = 25 * 60;
+
+  useEffect(() => {
+    if (!running) return;
+    const interval = window.setInterval(() => {
+      setRemaining((current) => {
+        if (current <= 1) {
+          setRunning(false);
+          return 0;
+        }
+        return current - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [running]);
+
+  const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+  const seconds = String(remaining % 60).padStart(2, "0");
+  const progress = ((totalSeconds - remaining) / totalSeconds) * 100;
+
+  return (
+    <section className="live-focus-card" aria-label="Live reading focus timer">
+      <div className="live-focus-heading">
+        <div>
+          <p className="eyebrow"><span className="live-indicator" /> LIVE FOCUS SESSION</p>
+          <h2>Make room to read.</h2>
+        </div>
+        <span className="focus-duration">25 MIN</span>
+      </div>
+      <div className="focus-timer-layout">
+        <div className="focus-timer-ring" style={{ "--timer-progress": `${progress}%` } as React.CSSProperties}>
+          <div className="focus-timer-inner">
+            <strong>{minutes}:{seconds}</strong>
+            <small>{remaining === 0 ? "Complete" : running ? "Focusing" : "Ready when you are"}</small>
+          </div>
+        </div>
+        <div className="focus-timer-copy">
+          <p>{remaining === 0 ? "Your focus session is complete. Take a moment to reflect on what you noticed." : "Settle into a short reading session. You can pause or reset whenever you need."}</p>
+          <div className="focus-timer-actions">
+            <button type="button" className="focus-start-button" onClick={() => { if (remaining === 0) setRemaining(totalSeconds); setRunning(true); }} disabled={running}>
+              {running ? "Session running" : remaining === 0 ? "Start again" : "Start focus"}
+            </button>
+            <button type="button" className="focus-reset-button" onClick={() => { setRunning(false); setRemaining(totalSeconds); }}>
+              {running ? "Reset" : "Restart"}
+            </button>
+          </div>
+          {running && <button type="button" className="focus-pause-button" onClick={() => setRunning(false)}>Pause session</button>}
+        </div>
+      </div>
+    </section>
   );
 }
 
