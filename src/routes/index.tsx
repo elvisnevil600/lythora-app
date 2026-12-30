@@ -17,6 +17,9 @@ import {
   Lightbulb,
   ListChecks,
   Moon,
+  Pause,
+  Play,
+  RotateCcw,
   Search,
   Settings,
   Sparkles,
@@ -468,7 +471,7 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
           <h1>Welcome to Lythora<span className="title-period">.</span></h1>
           <p className="welcome-copy">Build confidence in literature, one thoughtful reading session at a time.</p>
         </div>
-        <div className="date-note"><span className="date-note-icon"><Sparkles size={16} /></span><span>Read with curiosity. Think with confidence.</span></div>
+        <LiveClock />
       </section>
 
       <section className="stats-grid" aria-label="Lythora learning resources">
@@ -531,6 +534,7 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
         </div>
 
         <aside className="dashboard-secondary">
+          <FocusTimer />
           <section className="weekly-card">
             <div className="section-heading-row compact-heading"><div><p className="eyebrow">YOUR LEARNING TOOLKIT</p><h2>Study areas</h2></div><span className="weekly-icon"><BookOpen size={17} /></span></div>
             <div className="milestone-list">
@@ -563,6 +567,113 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
         </aside>
       </section>
     </div>
+  );
+}
+
+
+function LiveClock() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const time = new Intl.DateTimeFormat("en-KE", {
+    timeZone: "Africa/Nairobi",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+  const date = new Intl.DateTimeFormat("en-KE", {
+    timeZone: "Africa/Nairobi",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(now);
+
+  return (
+    <div className="live-clock" aria-label={`Kenya local time: ${time}, ${date}`}>
+      <span className="live-clock-pulse" aria-hidden="true" />
+      <span className="live-clock-copy">
+        <strong>{time}</strong>
+        <small>{date} · EAT</small>
+      </span>
+    </div>
+  );
+}
+
+function FocusTimer() {
+  const duration = 15 * 60;
+  const [remaining, setRemaining] = useState(duration);
+  const [running, setRunning] = useState(false);
+  const [completed, setCompleted] = useState(false);
+
+  useEffect(() => {
+    if (!running) return;
+    if (remaining === 0) {
+      setRunning(false);
+      setCompleted(true);
+      return;
+    }
+    const timeout = window.setTimeout(() => setRemaining((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearTimeout(timeout);
+  }, [remaining, running]);
+
+  const minutes = Math.floor(remaining / 60).toString().padStart(2, "0");
+  const seconds = (remaining % 60).toString().padStart(2, "0");
+  const progress = ((duration - remaining) / duration) * 100;
+
+  const reset = () => {
+    setRunning(false);
+    setRemaining(duration);
+    setCompleted(false);
+  };
+
+  return (
+    <section className="focus-card" aria-label="Reading focus timer">
+      <div className="focus-card-heading">
+        <div>
+          <p className="eyebrow">MAKE SPACE TO THINK</p>
+          <h2>Focus session</h2>
+        </div>
+        <span className="focus-live-tag"><span /> 15 MIN</span>
+      </div>
+      <div className="focus-timer-layout">
+        <div
+          className="focus-timer-ring"
+          style={{ "--timer-progress": `${progress}%` } as React.CSSProperties}
+          role="timer"
+          aria-live="off"
+          aria-label={`${minutes} minutes and ${seconds} seconds remaining`}
+        >
+          <div className="focus-timer-inner">
+            <strong>{minutes}:{seconds}</strong>
+            <small>{completed ? "COMPLETE" : running ? "FOCUSING" : "READY WHEN YOU ARE"}</small>
+          </div>
+        </div>
+        <div className="focus-timer-copy">
+          <strong>{completed ? "Well done." : running ? "Stay with one idea." : "A quiet quarter-hour."}</strong>
+          <p>{completed ? "Your focus session is complete. Take a short pause before your next task." : "Put distractions aside and spend 15 minutes reading or revising."}</p>
+          <div className="focus-actions">
+            <button
+              type="button"
+              className="focus-start-button"
+              onClick={() => {
+                if (completed) reset();
+                else setRunning((value) => !value);
+              }}
+            >
+              {running ? <Pause size={14} /> : <Play size={14} />}
+              {running ? "Pause" : completed ? "Again" : remaining === duration ? "Start focus" : "Resume"}
+            </button>
+            <button type="button" className="focus-reset-button" onClick={reset} aria-label="Reset focus timer" title="Reset timer">
+              <RotateCcw size={15} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
