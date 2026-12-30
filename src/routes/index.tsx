@@ -611,19 +611,14 @@ function FocusTimer() {
 
   useEffect(() => {
     if (!running) return;
-    const interval = window.setInterval(() => {
-      setRemaining((current) => {
-        if (current <= 1) {
-          window.clearInterval(interval);
-          setRunning(false);
-          setCompleted(true);
-          return 0;
-        }
-        return current - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [running]);
+    if (remaining === 0) {
+      setRunning(false);
+      setCompleted(true);
+      return;
+    }
+    const timeout = window.setTimeout(() => setRemaining((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearTimeout(timeout);
+  }, [remaining, running]);
 
   const minutes = Math.floor(remaining / 60).toString().padStart(2, "0");
   const seconds = (remaining % 60).toString().padStart(2, "0");
