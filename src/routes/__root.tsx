@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Literature Platform" },
+      { title: "Lythora" },
       {
         name: "description",
-        content: "A student-first literature learning prototype for Kenyan secondary-school readers.",
+        content: "A student-first literature learning space for secondary-school readers.",
       },
       { name: "theme-color", content: "#172B46" },
-      { name: "author", content: "Literature Platform" },
-      { property: "og:title", content: "Literature Platform" },
+      { name: "author", content: "Lythora" },
+      { property: "og:title", content: "Lythora" },
       {
         property: "og:description",
         content: "Explore literature, build close-reading skills, and practise with original learning activities.",
@@ -99,9 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/lythora-mark.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/lythora-mark.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

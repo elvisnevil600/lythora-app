@@ -46,13 +46,13 @@ export const Route = createFileRoute("/")({
   validateSearch: routeSearchSchema,
   head: () => ({
     meta: [
-      { title: "Literature Platform | Read, reflect, revise" },
+      { title: "Lythora | Read, reflect, revise" },
       {
         name: "description",
         content:
           "A welcoming literature learning space for Kenyan secondary-school readers, with original practice prompts and demonstrations.",
       },
-      { property: "og:title", content: "Literature Platform | Read, reflect, revise" },
+      { property: "og:title", content: "Lythora | Read, reflect, revise" },
       {
         property: "og:description",
         content: "Explore a demo literature library and build close-reading confidence.",
@@ -297,8 +297,8 @@ function Index() {
             <BookOpen size={19} strokeWidth={2.2} />
           </span>
           <span className="brand-copy">
-            <strong>Literature</strong>
-            <span>LEARNING SPACE</span>
+            <strong>Lythora</strong>
+            <span>READ · REFLECT · GROW</span>
           </span>
         </button>
 
@@ -338,7 +338,7 @@ function Index() {
             <Settings size={18} strokeWidth={1.8} />
             <span>Settings</span>
           </button>
-          <div className="sidebar-footnote">Student prototype <span>·</span> Demo content</div>
+          <div className="sidebar-footnote">Lythora learning space <span>·</span> Demo content</div>
         </div>
       </aside>
 
@@ -346,7 +346,7 @@ function Index() {
         <header className="topbar">
           <div className="mobile-brand">
             <span className="brand-symbol" aria-hidden="true"><BookOpen size={18} /></span>
-            <span>Literature</span>
+            <span>Lythora</span>
           </div>
           <div className="topbar-breadcrumb"><span>Learning space</span><ChevronRight size={14} />{pageTitle[screen]}</div>
           <div className="topbar-actions">
@@ -457,45 +457,45 @@ function Index() {
 
 function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; goTo: (screen: Screen) => void }) {
   const featuredBook = books[0];
-  const recentBook = books[1];
+  const secondBook = books[1];
 
   return (
     <div className="screen-stack">
       <section className="welcome-row">
         <div>
           <p className="eyebrow"><span className="eyebrow-line" /> YOUR READING JOURNEY</p>
-          <h1>Good to see you, reader<span className="title-period">.</span></h1>
-          <p className="welcome-copy">A little reading, a little thinking, a lot of discovery.</p>
+          <h1>Welcome to Lythora<span className="title-period">.</span></h1>
+          <p className="welcome-copy">Build confidence in literature, one thoughtful reading session at a time.</p>
         </div>
-        <div className="date-note"><span className="date-note-icon"><Sparkles size={16} /></span><span>Make today a page worth remembering.</span></div>
+        <div className="date-note"><span className="date-note-icon"><Sparkles size={16} /></span><span>Read with curiosity. Think with confidence.</span></div>
       </section>
 
-      <section className="stats-grid" aria-label="Demonstration learning overview">
-        <StatCard label="In your library" value="04" detail="sample titles" icon={<BookOpen size={18} />} tone="navy" />
-        <StatCard label="Reading rhythm" value="3 days" detail="demo streak" icon={<Flame size={18} />} tone="gold" />
-        <StatCard label="Study progress" value="68%" detail="sample activity" icon={<TrendingUp size={18} />} tone="lavender" />
-        <StatCard label="Practice points" value="240" detail="demonstration only" icon={<Target size={18} />} tone="mint" />
+      <section className="stats-grid" aria-label="Lythora learning resources">
+        <StatCard label="Library titles" value={String(books.length).padStart(2, "0")} detail="titles to explore" icon={<BookOpen size={18} />} tone="navy" />
+        <StatCard label="Languages" value="02" detail="English & Kiswahili" icon={<GraduationCap size={18} />} tone="gold" />
+        <StatCard label="Study areas" value="06" detail="ways to explore literature" icon={<Lightbulb size={18} />} tone="lavender" />
+        <StatCard label="Practice questions" value={String(quizQuestions.length).padStart(2, "0")} detail="original questions" icon={<Target size={18} />} tone="mint" />
       </section>
 
       <section className="dashboard-main-grid">
         <div className="dashboard-primary">
           <div className="section-heading-row">
             <div>
-              <p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
-              <h2>Continue studying</h2>
+              <p className="eyebrow">A GOOD PLACE TO BEGIN</p>
+              <h2>Explore your literature library</h2>
             </div>
-            <button className="text-action" type="button" onClick={() => goTo("library")}>View library <ArrowRight size={15} /></button>
+            <button className="text-action" type="button" onClick={() => goTo("library")}>Open library <ArrowRight size={15} /></button>
           </div>
 
           {featuredBook && (
             <article className="continue-card">
               <div className="continue-card-copy">
-                <span className="continue-kicker"><span className="gold-dot" /> DEMO STUDY</span>
+                <span className="continue-kicker"><span className="gold-dot" /> FEATURED TITLE</span>
                 <h3>{featuredBook.title}</h3>
-                <p>Resume your close-reading practice and build a thoughtful response.</p>
-                <div className="continue-progress-label"><span>Study centre progress</span><strong>{featuredBook.progress}%</strong></div>
-                <div className="progress-track"><span style={{ width: `${featuredBook.progress}%` }} /></div>
-                <button className="button button-gold" type="button" onClick={() => openBook(featuredBook)}>Continue study <ArrowRight size={16} /></button>
+                <p>Open its study space to practise close reading, explore literary techniques and organise your own ideas.</p>
+                <div className="continue-progress-label"><span>Study tools</span><strong>Explore</strong></div>
+                <div className="progress-track"><span style={{ width: "100%" }} /></div>
+                <button className="button button-gold" type="button" onClick={() => openBook(featuredBook)}>Explore study space <ArrowRight size={16} /></button>
               </div>
               <div className="continue-art" aria-hidden="true">
                 <div className="art-orbit art-orbit-one" />
@@ -508,44 +508,54 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
           )}
 
           <div className="section-heading-row recent-heading">
-            <div><p className="eyebrow">YOUR LATEST STEPS</p><h2>Recent activity</h2></div>
-            <span className="sample-label">Sample activity</span>
+            <div><p className="eyebrow">YOUR NEXT STEP</p><h2>Choose how to learn</h2></div>
           </div>
           <div className="activity-list">
-            <ActivityRow icon={<Check size={16} />} tone="green" title="Finished a close-reading warm-up" meta="Today · 6 min" />
-            <ActivityRow icon={<BookOpen size={16} />} tone="blue" title="Visited a demonstration study centre" meta="Yesterday · 12 min" />
-            <ActivityRow icon={<Lightbulb size={16} />} tone="gold" title="Saved a reflection prompt" meta="Yesterday · 3 min" />
+            <button className="activity-row" type="button" onClick={() => goTo("library")}>
+              <span className="activity-icon activity-icon--blue"><Library size={16} /></span>
+              <span className="activity-copy"><strong>Browse the reading library</strong><small>Explore available titles and save the ones you want to study.</small></span>
+              <ChevronRight size={16} className="activity-chevron" aria-hidden="true" />
+            </button>
+            <button className="activity-row" type="button" onClick={() => featuredBook && openBook(featuredBook)}>
+              <span className="activity-icon activity-icon--green"><BookOpen size={16} /></span>
+              <span className="activity-copy"><strong>Build your literature skills</strong><small>Practise themes, character analysis, plot and style.</small></span>
+              <ChevronRight size={16} className="activity-chevron" aria-hidden="true" />
+            </button>
+            <button className="activity-row" type="button" onClick={() => goTo("revision")}>
+              <span className="activity-icon activity-icon--gold"><ListChecks size={16} /></span>
+              <span className="activity-copy"><strong>Try a revision activity</strong><small>Answer original close-reading questions and check your reasoning.</small></span>
+              <ChevronRight size={16} className="activity-chevron" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
         <aside className="dashboard-secondary">
           <section className="weekly-card">
-            <div className="section-heading-row compact-heading"><div><p className="eyebrow">YOUR MOMENTUM</p><h2>This week</h2></div><span className="weekly-icon"><Activity size={17} /></span></div>
-            <div className="weekly-total"><strong>2h 40m</strong><span>demo reading time</span></div>
-            <div className="weekly-chart" aria-label="Sample study activity for Monday to Sunday">
-              {[30, 55, 40, 76, 48, 88, 34].map((height, index) => (
-                <div className="chart-day" key={index}>
-                  <div className={`chart-bar${index === 5 ? " is-today" : ""}`} style={{ height: `${height}%` }} />
-                  <span>{["M", "T", "W", "T", "F", "S", "S"][index]}</span>
+            <div className="section-heading-row compact-heading"><div><p className="eyebrow">YOUR LEARNING TOOLKIT</p><h2>Study areas</h2></div><span className="weekly-icon"><BookOpen size={17} /></span></div>
+            <div className="milestone-list">
+              {studySections.map((item, index) => (
+                <div className="milestone-row" key={item.id}>
+                  <span><strong>{String(index + 1).padStart(2, "0")}</strong></span>
+                  <div><strong>{item.label}</strong><small>Available in the study centre</small></div>
+                  <ChevronRight size={15} />
                 </div>
               ))}
             </div>
-            <p className="chart-caption"><span className="chart-legend-dot" />Sample learning activity</p>
           </section>
 
           <section className="prompt-card">
             <span className="prompt-icon"><Lightbulb size={17} /></span>
-            <p className="eyebrow">A THOUGHT TO CARRY</p>
+            <p className="eyebrow">A QUESTION TO THINK ABOUT</p>
             <h3>Who gets to tell the story?</h3>
-            <p>Notice whose voice you hear first—and whose perspective might be missing.</p>
+            <p>As you read, consider whose voice is heard and how perspective shapes what the reader understands.</p>
             <button type="button" className="prompt-link" onClick={() => goTo("revision")}>Try a practice question <ArrowRight size={14} /></button>
             <span className="prompt-ornament" aria-hidden="true">“</span>
           </section>
 
-          {recentBook && (
-            <button className="mini-book-link" type="button" onClick={() => openBook(recentBook)}>
-              <BookCover book={recentBook} small />
-              <span><strong>Explore another title</strong><small>{recentBook.title}</small></span>
+          {secondBook && (
+            <button className="mini-book-link" type="button" onClick={() => openBook(secondBook)}>
+              <BookCover book={secondBook} small />
+              <span><strong>Explore another title</strong><small>{secondBook.title}</small></span>
               <ChevronRight size={17} />
             </button>
           )}
