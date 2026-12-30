@@ -96,12 +96,12 @@ export function AuthPage({ mode }: AuthPageProps) {
           <span className="auth-overline">A SPACE FOR CURIOUS MINDS</span>
           <h1>Every great idea begins with a page.</h1>
           <p>Make room for thoughtful reading, stronger interpretation and confident learning.</p>
-          <div className="auth-quote-card">
-            <span className="auth-quote-mark">“</span>
-            <p>Read beyond the words. Discover the meaning.</p>
-            <span className="auth-quote-rule" />
-            <small>THE LYTHORA WAY</small>
+          <div className="auth-editorial-note">
+            <span className="auth-editorial-index">A BETTER WAY TO STUDY LITERATURE</span>
+            <div className="auth-editorial-rule" />
+            <div className="auth-editorial-words"><span>Read closely.</span><span>Think deeply.</span><span>Write clearly.</span></div>
           </div>
+          <div className="auth-edition-mark"><span>LYTHORA</span><strong>01</strong><span>LEARNING EDITION</span></div>
         </div>
         <div className="auth-visual-footer"><span>Thoughtful learning, at your pace.</span><span>01 / 01</span></div>
       </section>
