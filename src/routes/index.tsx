@@ -46,13 +46,13 @@ export const Route = createFileRoute("/")({
   validateSearch: routeSearchSchema,
   head: () => ({
     meta: [
-      { title: "Literature Platform | Read, reflect, revise" },
+      { title: "Lythora | Read, reflect, revise" },
       {
         name: "description",
         content:
           "A welcoming literature learning space for Kenyan secondary-school readers, with original practice prompts and demonstrations.",
       },
-      { property: "og:title", content: "Literature Platform | Read, reflect, revise" },
+      { property: "og:title", content: "Lythora | Read, reflect, revise" },
       {
         property: "og:description",
         content: "Explore a demo literature library and build close-reading confidence.",
@@ -298,7 +298,7 @@ function Index() {
           </span>
           <span className="brand-copy">
             <strong>Literature</strong>
-            <span>LEARNING SPACE</span>
+            <span>LITERATURE LEARNING</span>
           </span>
         </button>
 
@@ -338,7 +338,7 @@ function Index() {
             <Settings size={18} strokeWidth={1.8} />
             <span>Settings</span>
           </button>
-          <div className="sidebar-footnote">Student prototype <span>·</span> Demo content</div>
+          <div className="sidebar-footnote">Lythora learning space <span>·</span> Demo content</div>
         </div>
       </aside>
 
