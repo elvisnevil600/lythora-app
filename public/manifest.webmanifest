@@ -1,7 +1,7 @@
 {
-  "name": "Literature Platform",
-  "short_name": "Literature",
-  "description": "A student-first literature learning prototype for Kenyan secondary-school readers.",
+  "name": "Lythora",
+  "short_name": "Lythora",
+  "description": "A student-first literature learning space for secondary-school readers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
