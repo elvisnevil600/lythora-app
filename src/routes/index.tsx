@@ -297,8 +297,8 @@ function Index() {
             <BookOpen size={19} strokeWidth={2.2} />
           </span>
           <span className="brand-copy">
-            <strong>Literature</strong>
-            <span>LITERATURE LEARNING</span>
+            <strong>Lythora</strong>
+            <span>READ · REFLECT · GROW</span>
           </span>
         </button>
 
@@ -346,7 +346,7 @@ function Index() {
         <header className="topbar">
           <div className="mobile-brand">
             <span className="brand-symbol" aria-hidden="true"><BookOpen size={18} /></span>
-            <span>Literature</span>
+            <span>Lythora</span>
           </div>
           <div className="topbar-breadcrumb"><span>Learning space</span><ChevronRight size={14} />{pageTitle[screen]}</div>
           <div className="topbar-actions">
