@@ -708,3 +708,19 @@ html[data-reader-size="spacious"] .practice-card p { font-size: 12px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Supabase account controls */
+.auth-user { display: flex; align-items: center; gap: 12px; }
+.auth-open { min-height: 40px; }
+.auth-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgb(13 23 38 / 58%); backdrop-filter: blur(5px); }
+.auth-dialog { position: relative; width: min(100%, 440px); padding: 32px; border: 1px solid var(--line, #e7e4dd); border-radius: 20px; background: var(--surface, #fff); color: var(--ink, #17263b); box-shadow: 0 24px 80px rgb(0 0 0 / 22%); }
+.auth-dialog h2 { margin: 8px 0; font-family: inherit; font-size: 1.8rem; }
+.auth-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; color: inherit; font-size: 28px; cursor: pointer; }
+.auth-form { display: grid; gap: 16px; margin-top: 24px; }
+.auth-form label { display: grid; gap: 7px; font-size: .88rem; font-weight: 600; }
+.auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line, #d9dce2); border-radius: 9px; background: transparent; color: inherit; font: inherit; }
+.auth-form input:focus { outline: 2px solid var(--accent, #c49b4b); outline-offset: 2px; }
+.auth-form button:disabled { opacity: .65; cursor: wait; }
+.auth-message { margin: 14px 0 0; font-size: .9rem; line-height: 1.5; }
+.auth-switch { margin-top: 18px; }
+@media (max-width: 640px) { .auth-dialog { padding: 26px 20px; } .auth-user .demo-chip { display: none; } }
