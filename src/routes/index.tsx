@@ -534,11 +534,11 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
             <div className="section-heading-row compact-heading"><div><p className="eyebrow">YOUR LEARNING TOOLKIT</p><h2>Study areas</h2></div><span className="weekly-icon"><BookOpen size={17} /></span></div>
             <div className="milestone-list">
               {studySections.map((item, index) => (
-                <button className="milestone-row" type="button" key={item.id} onClick={() => featuredBook && openBook(featuredBook)}>
+                <div className="milestone-row" key={item.id}>
                   <span><strong>{String(index + 1).padStart(2, "0")}</strong></span>
-                  <div><strong>{item.label}</strong><small>Open this learning area</small></div>
+                  <div><strong>{item.label}</strong><small>Available in the study centre</small></div>
                   <ChevronRight size={15} />
-                </button>
+                </div>
               ))}
             </div>
           </section>
