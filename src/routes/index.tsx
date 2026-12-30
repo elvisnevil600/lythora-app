@@ -577,15 +577,15 @@ function LiveFocusPanel() {
     if (!running) return;
     const interval = window.setInterval(() => {
       setRemaining((current) => {
-        if (current <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return current - 1;
+        return current <= 1 ? 0 : current - 1;
       });
     }, 1000);
     return () => window.clearInterval(interval);
   }, [running]);
+
+  useEffect(() => {
+    if (remaining === 0) setRunning(false);
+  }, [remaining]);
 
   const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
   const seconds = String(remaining % 60).padStart(2, "0");
