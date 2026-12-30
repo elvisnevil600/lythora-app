@@ -33,6 +33,8 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { calculateQuizScore, type QuizQuestion } from "../lib/literature";
 import { AuthControls } from "../components/auth-controls";
+import { LearnerDashboard } from "../components/learner-dashboard";
+import { supabase } from "../lib/supabase";
 
 const optionalSearchText = z.coerce.string().optional();
 
@@ -223,6 +225,21 @@ function Index() {
         window.localStorage.removeItem("literature-bookmarks");
       }
     }
+
+    if (supabase) {
+      void supabase.auth.getUser().then(async ({ data }) => {
+        if (!data.user) return;
+        const { data: rows, error } = await supabase
+          .from("bookmarks")
+          .select("book_id")
+          .eq("user_id", data.user.id);
+        if (!error && rows) {
+          const savedIds = rows.map((row) => row.book_id);
+          setBookmarks(savedIds);
+          window.localStorage.setItem("literature-bookmarks", JSON.stringify(savedIds));
+        }
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -254,16 +271,47 @@ function Index() {
 
   const openBook = (book: Book) => {
     changeSearch({ view: "study", book: book.id, section: "overview" });
+    if (supabase) {
+      void supabase.auth.getUser().then(async ({ data }) => {
+        if (!data.user) return;
+        await supabase.from("learning_activity").insert({
+          user_id: data.user.id,
+          activity_type: "study",
+          book_id: book.id,
+        });
+      });
+    }
   };
 
   const toggleBookmark = (bookId: string) => {
-    setBookmarks((current) => {
-      const next = current.includes(bookId)
-        ? current.filter((savedId) => savedId !== bookId)
-        : [...current, bookId];
-      window.localStorage.setItem("literature-bookmarks", JSON.stringify(next));
-      return next;
-    });
+    const wasSaved = bookmarks.includes(bookId);
+    const next = wasSaved
+      ? bookmarks.filter((savedId) => savedId !== bookId)
+      : [...bookmarks, bookId];
+    setBookmarks(next);
+    window.localStorage.setItem("literature-bookmarks", JSON.stringify(next));
+
+    if (supabase) {
+      void supabase.auth.getUser().then(async ({ data }) => {
+        const user = data.user;
+        if (!user) return;
+        if (wasSaved) {
+          await supabase.from("bookmarks").delete().eq("user_id", user.id).eq("book_id", bookId);
+        } else {
+          const { error } = await supabase.from("bookmarks").upsert(
+            { user_id: user.id, book_id: bookId },
+            { onConflict: "user_id,book_id" },
+          );
+          if (!error) {
+            await supabase.from("learning_activity").insert({
+              user_id: user.id,
+              activity_type: "bookmark",
+              book_id: bookId,
+            });
+          }
+        }
+      });
+    }
   };
 
   const filteredBooks = useMemo(() => {
@@ -410,7 +458,28 @@ function Index() {
               score={score}
               allAnswered={allQuestionsAnswered}
               onAnswer={(question, answer) => setAnswers((current) => ({ ...current, [question]: answer }))}
-              onSubmit={() => setQuizSubmitted(true)}
+              onSubmit={() => {
+                setQuizSubmitted(true);
+                if (supabase) {
+                  void supabase.auth.getUser().then(async ({ data }) => {
+                    const user = data.user;
+                    if (!user) return;
+                    const { error } = await supabase.from("quiz_attempts").insert({
+                      user_id: user.id,
+                      quiz_id: "close-reading-basics",
+                      score: score.correct,
+                      total: score.total,
+                    });
+                    if (!error) {
+                      await supabase.from("learning_activity").insert({
+                        user_id: user.id,
+                        activity_type: "revision",
+                        book_id: activeBook?.id ?? null,
+                      });
+                    }
+                  });
+                }
+              }}
               onReset={() => {
                 setAnswers({});
                 setQuizSubmitted(false);
@@ -473,6 +542,8 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
         </div>
         <LiveClock />
       </section>
+
+      <LearnerDashboard />
 
       <section className="stats-grid" aria-label="Lythora learning resources">
         <StatCard label="Library titles" value={String(books.length).padStart(2, "0")} detail="titles to explore" icon={<BookOpen size={18} />} tone="navy" />
