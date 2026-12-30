@@ -516,7 +516,7 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
               <span className="activity-copy"><strong>Browse the reading library</strong><small>Explore available titles and save the ones you want to study.</small></span>
               <ChevronRight size={16} className="activity-chevron" aria-hidden="true" />
             </button>
-            <button className="activity-row" type="button" onClick={() => goTo("study")}>
+            <button className="activity-row" type="button" onClick={() => featuredBook && openBook(featuredBook)}>
               <span className="activity-icon activity-icon--green"><BookOpen size={16} /></span>
               <span className="activity-copy"><strong>Build your literature skills</strong><small>Practise themes, character analysis, plot and style.</small></span>
               <ChevronRight size={16} className="activity-chevron" aria-hidden="true" />
@@ -534,14 +534,7 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
             <div className="section-heading-row compact-heading"><div><p className="eyebrow">YOUR LEARNING TOOLKIT</p><h2>Study areas</h2></div><span className="weekly-icon"><BookOpen size={17} /></span></div>
             <div className="milestone-list">
               {studySections.map((item, index) => (
-                <button className="milestone-row" type="button" key={item.id} onClick={() => {
-                  if (featuredBook) {
-                    openBook(featuredBook);
-                    window.setTimeout(() => {
-                      window.dispatchEvent(new CustomEvent("lythora:study-section", { detail: item.id }));
-                    }, 0);
-                  }
-                }}>
+                <button className="milestone-row" type="button" key={item.id} onClick={() => featuredBook && openBook(featuredBook)}>
                   <span><strong>{String(index + 1).padStart(2, "0")}</strong></span>
                   <div><strong>{item.label}</strong><small>Open this learning area</small></div>
                   <ChevronRight size={15} />
