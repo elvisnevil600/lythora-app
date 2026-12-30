@@ -33,6 +33,7 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { calculateQuizScore, type QuizQuestion } from "../lib/literature";
 import { AuthControls } from "../components/auth-controls";
+import { LearnerDashboard } from "../components/learner-dashboard";
 
 const optionalSearchText = z.coerce.string().optional();
 
@@ -473,6 +474,8 @@ function DashboardScreen({ openBook, goTo }: { openBook: (book: Book) => void; g
         </div>
         <LiveClock />
       </section>
+
+      <LearnerDashboard />
 
       <section className="stats-grid" aria-label="Lythora learning resources">
         <StatCard label="Library titles" value={String(books.length).padStart(2, "0")} detail="titles to explore" icon={<BookOpen size={18} />} tone="navy" />
